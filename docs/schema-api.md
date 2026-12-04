@@ -111,6 +111,9 @@ No dedicated `POST /users/me`. Auth middleware upserts `user` on every authentic
 ## REST API
 
 ```
+GET    /health                    -- no auth; process liveness only
+GET    /health/db                 -- no auth; runs SELECT 1; 503 if Postgres is unreachable; pinged daily by .github/workflows/keep-alive.yml so the Supabase project does not pause
+
 GET    /api/users/me
 GET    /api/projects
 POST   /api/projects              -- { name, mode, prompt? }

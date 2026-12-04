@@ -5,6 +5,7 @@ import { createAuthMiddleware, type AuthenticatedRequest } from "./auth/middlewa
 import { createClerkTokenVerifier } from "./auth/clerk-token-verifier.js";
 import { createTestTokenVerifier } from "./auth/test-token-verifier.js";
 import type { AppConfig } from "./config.js";
+import { prisma } from "./db.js";
 import { childLogger } from "./logger.js";
 
 const log = childLogger({ module: "http" });
@@ -47,6 +48,16 @@ export function createApp(config: AppConfig) {
 
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
+  });
+
+  app.get("/health/db", async (_req, res) => {
+    try {
+      await prisma.$queryRaw`SELECT 1`;
+      res.json({ status: "ok", db: "ok" });
+    } catch (error) {
+      log.error({ err: error }, "Database health check failed");
+      res.status(503).json({ status: "error", db: "unreachable" });
+    }
   });
 
   app.use("/api/users", requireAuth, usersRouter);

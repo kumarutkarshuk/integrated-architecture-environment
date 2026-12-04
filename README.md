@@ -35,6 +35,8 @@ Click on the image below for the launch video:
 
 Frontend deploys to Vercel; the backend ships as a Docker image (see `.github/workflows/ci.yml`).
 
+A daily GitHub Actions job (`.github/workflows/keep-alive.yml`) calls `GET /health/db` so the Supabase project is not paused for inactivity. Set the `BACKEND_URL` repository secret to the deployed backend URL.
+
 ## Prerequisites
 
 - [Bun](https://bun.sh) 1.3.x (see `packageManager` in `frontend/package.json` and `backend/package.json`)
